@@ -33,10 +33,12 @@ jobs:
             [ ! -f "analysis_options.yaml" ] && cp /tmp/flutter_tpl/analysis_options.yaml . || true
           fi
 
-      - name: Upgrade Kotlin version for plugins
+      - name: Upgrade Kotlin and Gradle versions
         run: |
           sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "2.1.0"/g' android/settings.gradle || true
+          sed -i 's/id "com.android.application" version "[^"]*"/id "com.android.application" version "8.6.0"/g' android/settings.gradle || true
           sed -i "s/ext.kotlin_version = '[^']*'/ext.kotlin_version = '2.1.0'/g" android/build.gradle || true
+          sed -i 's/gradle-[0-9.]*-all.zip/gradle-8.7-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties || true
 
       - name: Set Android app name
         run: |
