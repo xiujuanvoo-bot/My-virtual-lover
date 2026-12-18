@@ -33,8 +33,25 @@ jobs:
             [ ! -f "analysis_options.yaml" ] && cp /tmp/flutter_tpl/analysis_options.yaml . || true
           fi
 
+      - name: Upgrade Kotlin version for plugins
+        run: |
+          sed -i 's/id "org.jetbrains.kotlin.android" version "[^"]*"/id "org.jetbrains.kotlin.android" version "2.1.0"/g' android/settings.gradle || true
+          sed -i "s/ext.kotlin_version = '[^']*'/ext.kotlin_version = '2.1.0'/g" android/build.gradle || true
+
+      - name: Set Android app name
+        run: |
+          sed -i 's/android:label="[^"]*"/android:label="Yumelia"/' android/app/src/main/AndroidManifest.xml
+
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Generate launcher icons
+        run: |
+          if [ -f "icon.png" ]; then
+            dart run flutter_launcher_icons
+          else
+            echo "No icon.png found, skipping icon generation."
+          fi
 
       - name: Build release APK
         run: flutter build apk --release
