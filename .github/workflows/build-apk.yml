@@ -23,17 +23,14 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-          cache: true
 
-      - name: Scaffold Android files if missing
+      - name: Scaffold Android files safely
         run: |
           if [ ! -d "android" ]; then
-            cp pubspec.yaml /tmp/pubspec.yaml.bak
-            cp lib/main.dart /tmp/main.dart.bak
-            flutter create --org com.example.localcompanion --project-name local_companion .
-            cp /tmp/pubspec.yaml.bak pubspec.yaml
-            mkdir -p lib
-            cp /tmp/main.dart.bak lib/main.dart
+            mkdir -p /tmp/flutter_tpl
+            flutter create --org com.example.localcompanion --project-name local_companion /tmp/flutter_tpl
+            cp -rn /tmp/flutter_tpl/android .
+            [ ! -f "analysis_options.yaml" ] && cp /tmp/flutter_tpl/analysis_options.yaml . || true
           fi
 
       - name: Install dependencies
