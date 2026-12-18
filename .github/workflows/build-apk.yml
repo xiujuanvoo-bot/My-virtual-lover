@@ -1,4 +1,4 @@
-name: Build Local Companion APK
+name: Build Yumeli APK
 
 on:
   workflow_dispatch:
@@ -42,7 +42,7 @@ jobs:
 
       - name: Set Android app name
         run: |
-          sed -i 's/android:label="[^"]*"/android:label="Yumelia"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:label="[^"]*"/android:label="Yumeli"/' android/app/src/main/AndroidManifest.xml
 
       - name: Install dependencies
         run: flutter pub get
@@ -54,6 +54,9 @@ jobs:
           else
             echo "No icon.png found, skipping icon generation."
           fi
+
+      - name: Check Dart code
+        run: flutter analyze
 
       - name: Build release APK
         run: flutter build apk --release
